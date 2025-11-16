@@ -1,0 +1,21 @@
+volumes:
+  postgres_data:
+
+services:
+  db:
+    container_name: "order_db"
+    image: postgres:16.1-alpine
+    restart: always
+    environment:
+      - POSTGRES_USER=${DB_USER}
+      - POSTGRES_PASSWORD=${DB_PASS}
+      - POSTGRES_DB=${DB_NAME}
+    ports:
+      - 5432:5432
+    networks:
+      - order_network
+    volumes:
+    - postgres_data:/var/lib/postgresql/data/
+networks:
+  order_network:
+    driver: bridge
